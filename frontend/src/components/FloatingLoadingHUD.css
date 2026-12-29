@@ -1,0 +1,252 @@
+/* ==========================================================
+   FLOATING LOADING HUD — MINERSAFE PALETTE
+   ========================================================== */
+
+.floating-hud-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 24000;
+  background: rgba(11, 13, 10, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: wait;
+  animation: hudFadeIn 0.2s ease-out forwards;
+  pointer-events: all;
+  user-select: none;
+}
+
+@keyframes hudFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.floating-hud-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: var(--bg-panel, #12150f);
+  border: 1px solid var(--line-strong, rgba(232, 230, 220, 0.16));
+  border-radius: 12px;
+  padding: 24px 24px 20px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  animation: hudCardSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hudCardSlideUp {
+  from { transform: translateY(14px) scale(0.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.floating-hud-card.info    { border-color: rgba(62, 207, 110, 0.38); }
+.floating-hud-card.success { border-color: rgba(62, 207, 110, 0.45); }
+.floating-hud-card.danger  { border-color: rgba(239, 68, 68, 0.42); }
+.floating-hud-card.warning { border-color: rgba(245, 197, 24, 0.42); }
+
+.hud-radar-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hud-sonar-wave {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid rgba(62, 207, 110, 0.32);
+}
+
+.floating-hud-card.danger .hud-sonar-wave  { border-color: rgba(239, 68, 68, 0.35); }
+.floating-hud-card.warning .hud-sonar-wave { border-color: rgba(245, 197, 24, 0.35); }
+
+.hud-sonar-wave.wave-1 { animation: hudSonarPulse 2.2s ease-out infinite; }
+.hud-sonar-wave.wave-2 { animation: hudSonarPulse 2.2s ease-out infinite 1.1s; }
+
+@keyframes hudSonarPulse {
+  0% { transform: scale(0.9); opacity: 0.85; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.hud-radar-icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--bg-card, #161a13);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.hud-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f3f1e8;
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  z-index: 3;
+}
+
+.hud-brand-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hud-tech-spinner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: hudRotate 1.4s linear infinite;
+  color: #3ecf6e;
+}
+
+.floating-hud-card.danger .hud-tech-spinner  { color: #ef4444; }
+.floating-hud-card.warning .hud-tech-spinner { color: #f5c518; }
+
+@keyframes hudRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.hud-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hud-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(62, 207, 110, 0.14);
+  color: #3ecf6e;
+  border: 1px solid rgba(62, 207, 110, 0.32);
+}
+
+.floating-hud-card.danger .hud-stage-badge {
+  background: rgba(239, 68, 68, 0.14);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+.floating-hud-card.warning .hud-stage-badge {
+  background: rgba(245, 197, 24, 0.14);
+  color: #f5c518;
+  border-color: rgba(245, 197, 24, 0.32);
+}
+
+.hud-title {
+  font-family: var(--font-ui, "Inter", sans-serif);
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink, #e8e6dc);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.hud-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-dim, #a7a698);
+  margin: 0;
+  line-height: 1.5;
+  max-width: 360px;
+}
+
+.hud-progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(232, 230, 220, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 2px;
+}
+
+.hud-progress-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 45%;
+  border-radius: 999px;
+  animation: hudIndeterminate 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.hud-progress-bar.info,
+.hud-progress-bar.success { background: #3ecf6e; }
+.hud-progress-bar.danger  { background: #ef4444; }
+.hud-progress-bar.warning { background: #f5c518; }
+
+@keyframes hudIndeterminate {
+  0% { left: -45%; width: 35%; }
+  50% { left: 25%; width: 55%; }
+  100% { left: 105%; width: 35%; }
+}
+
+.hud-footer-note {
+  font-size: 0.75rem;
+  color: var(--ink-faint, #6f6f63);
+}
+
+.hud-emergency-wrap {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line, rgba(232, 230, 220, 0.09));
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hud-emergency-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hud-emergency-btn:hover {
+  background: #ef4444;
+  color: #ffffff;
+}

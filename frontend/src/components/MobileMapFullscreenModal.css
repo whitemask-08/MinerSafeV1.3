@@ -1,0 +1,261 @@
+/* ─── Mobile Map Fullscreen Portal Modal Styles ────────── */
+.mobile-map-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(6, 8, 6, 0.98);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-map-modal-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #08090a;
+}
+
+/* Force CSS Landscape rotation on portrait mobile devices */
+@media (max-width: 900px) and (orientation: portrait) {
+  .mobile-map-modal-content {
+    width: 100vh !important;
+    height: 100vw !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 100vw !important;
+    transform: rotate(90deg) !important;
+    transform-origin: top left !important;
+  }
+}
+
+.modal-map-canvas {
+  width: 100%;
+  height: 100%;
+  background: #08090a;
+}
+
+/* Floating Top Pill Header */
+.modal-floating-header-pill {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(92%, 460px);
+  background: rgba(14, 18, 13, 0.94);
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(245, 197, 24, 0.15);
+  backdrop-filter: blur(12px);
+  animation: pillSlideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-floating-header-pill .header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-floating-header-pill .header-icon {
+  color: var(--amber, #f5c518);
+  display: flex;
+  align-items: center;
+}
+
+.modal-floating-header-pill .header-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary, #e8e6dc);
+  letter-spacing: 0.02em;
+}
+
+.modal-floating-header-pill .header-live-badge {
+  background: rgba(62, 207, 110, 0.2);
+  color: #3ecf6e;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.modal-floating-header-pill .modal-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 230, 220, 0.14);
+  color: var(--text-primary, #e8e6dc);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.modal-floating-header-pill .modal-close-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ffffff;
+}
+
+/* Single Floating Live Feed Toast ("Muncul Satu-Satu" di Sisi Kanan) */
+.modal-floating-feed-toast-wrapper {
+  position: absolute;
+  top: 66px;
+  right: 16px;
+  left: auto;
+  transform: none;
+  z-index: 10000;
+  width: min(90%, 340px);
+  pointer-events: none;
+}
+
+.modal-floating-feed-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(14, 18, 13, 0.68) !important;
+  border: 1px solid rgba(245, 197, 24, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(245, 197, 24, 0.08);
+  backdrop-filter: blur(8px);
+  animation: toastSlideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.modal-floating-feed-toast.alert, .modal-floating-feed-toast.error {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(30, 10, 10, 0.72) !important;
+  box-shadow: 0 8px 24px rgba(239, 68, 68, 0.2);
+}
+
+.modal-floating-feed-toast.warning {
+  border-color: rgba(245, 197, 24, 0.4);
+  background: rgba(26, 22, 10, 0.72) !important;
+}
+
+.modal-floating-feed-toast .toast-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.modal-floating-feed-toast .toast-icon {
+  display: flex;
+  align-items: center;
+  color: var(--amber, #f5c518);
+}
+
+.modal-floating-feed-toast.alert .toast-icon, .modal-floating-feed-toast.error .toast-icon {
+  color: #ef4444;
+}
+
+.modal-floating-feed-toast .toast-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary, #e8e6dc);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.modal-floating-feed-toast .toast-time {
+  font-size: 0.7rem;
+  color: var(--text-secondary, #a7a698);
+  white-space: nowrap;
+  font-family: var(--font-mono, monospace);
+}
+
+/* Bottom Horizontal Floating Toolbar */
+.modal-floating-horizontal-toolbar {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  background: rgba(14, 18, 13, 0.94);
+  border: 1px solid rgba(245, 197, 24, 0.35);
+  padding: 8px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(245, 197, 24, 0.15);
+  backdrop-filter: blur(10px);
+  animation: toolbarSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-floating-horizontal-toolbar .floating-tool-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(232, 230, 220, 0.14);
+  color: var(--text-primary, #e8e6dc);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.modal-floating-horizontal-toolbar .floating-tool-btn.active {
+  background: rgba(245, 197, 24, 0.22);
+  border-color: var(--amber, #f5c518);
+  color: var(--amber, #f5c518);
+  box-shadow: 0 0 12px rgba(245, 197, 24, 0.25);
+}
+
+.modal-floating-horizontal-toolbar .floating-tool-btn.danger {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.modal-floating-horizontal-toolbar .floating-tool-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.3);
+  color: #ffffff;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pillSlideDown {
+  from { transform: translate(-50%, -20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+
+@keyframes toastSlideDown {
+  from { transform: translateY(-15px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes toastSlideInRight {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes toolbarSlideUp {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}

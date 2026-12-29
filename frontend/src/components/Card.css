@@ -1,0 +1,16 @@
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  border: 1px solid var(--line);
+  padding: 16px;
+  margin-bottom: 20px;
+  transition: transform 260ms var(--ease), border-color 260ms var(--ease), background 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--amber-line);
+  background: var(--bg-card-hover);
+  box-shadow: var(--shadow-md);
+}

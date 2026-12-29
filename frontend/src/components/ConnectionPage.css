@@ -1,0 +1,330 @@
+/* ===================================================================
+   CONNECTION PAGE — STATUS STRIP + 2 ENDPOINT CARDS + SECONDARY TABS
+   =================================================================== */
+
+.conn-mode-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--safety-line);
+  background: var(--safety-dim);
+  color: var(--safety);
+}
+
+.conn-mode-pill.custom {
+  border-color: var(--amber-line);
+  background: var(--amber-dim);
+  color: var(--amber);
+}
+
+/* 4-Col Status Strip */
+.conn-status-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.conn-stat-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.csb-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+}
+
+.csb-val {
+  font-size: 1.08rem;
+  color: var(--ink);
+  word-break: break-all;
+}
+
+.csb-val.safe  { color: var(--safety); }
+.csb-val.amber { color: var(--amber); }
+.csb-val.warn  { color: var(--amber); }
+
+.csb-sub {
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+
+/* 2 Side-by-Side Endpoint Cards */
+.conn-endpoint-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.conn-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.conn-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.conn-card-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.conn-card-head p {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.conn-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.conn-ip-form {
+  display: flex;
+  gap: 8px;
+}
+
+.conn-ip-form input {
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--amber-line);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.conn-ep-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.conn-ep-row {
+  display: grid;
+  grid-template-columns: 112px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+
+.cer-name {
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+
+.cer-val {
+  font-size: 0.8rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cer-copy {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.cer-copy:hover {
+  color: var(--amber);
+  border-color: var(--amber-line);
+}
+
+/* Secondary Tabs Card */
+.conn-tabs-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.conn-tabs-head {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.conn-tabs-head button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.conn-tabs-head button.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0d0a;
+}
+
+.conn-tab-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.conn-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.conn-sub-grid h4 {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+}
+
+.conn-muted {
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  margin: 0;
+}
+
+.conn-simple-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.conn-simple-table th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--line);
+}
+
+.conn-simple-table td {
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.conn-simple-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.conn-esp-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cen-box {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+
+.cen-box strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.cen-box p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.cen-box code {
+  font-family: var(--font-mono);
+  color: var(--amber);
+}
+
+.conn-code-block {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-void);
+}
+
+.ccb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.conn-code-block pre {
+  margin: 0;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+@media (max-width: 960px) {
+  .conn-status-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .conn-endpoint-grid,
+  .conn-sub-grid,
+  .conn-esp-notes {
+    grid-template-columns: 1fr;
+  }
+}

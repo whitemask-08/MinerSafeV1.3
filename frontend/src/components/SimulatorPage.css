@@ -1,0 +1,647 @@
+/* ===================================================================
+   SIMULATOR PAGE — SIMPLIFIED 2-TAB LAYOUT (MINERSAFE PALETTE)
+   =================================================================== */
+
+.sim-state-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-dim);
+}
+
+.sim-state-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.sim-state-badge.live {
+  border-color: var(--safety-line);
+  background: var(--safety-dim);
+  color: var(--safety);
+}
+
+.sim-state-badge.live .dot {
+  background: var(--safety);
+}
+
+/* 2 Focused Tabs */
+.sim-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.sim-tab-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.sim-tab-btn.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0d0a;
+}
+
+.sim-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--safety);
+}
+
+.sim-tab-btn.active .sim-tab-dot {
+  background: #0b0d0a;
+}
+
+/* 1-Row Quick Preset Bar */
+.sim-virtual-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-quick-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+}
+
+.sim-qb-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sim-qb-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-dim);
+}
+
+.sim-qb-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line-strong);
+}
+
+.sim-count-pills,
+.sim-scenario-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.sim-count-pills button,
+.sim-sc-pill {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim-count-pills button:hover:not(:disabled),
+.sim-sc-pill:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.sim-count-pills button.active {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #0b0d0a;
+}
+
+.sim-sc-pill.tone-safe.active   { background: var(--safety-dim); border-color: var(--safety); color: var(--safety); }
+.sim-sc-pill.tone-warn.active   { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+.sim-sc-pill.tone-danger.active { background: rgba(239, 68, 68, 0.16); border-color: var(--danger); color: var(--danger); }
+
+.sim-count-input {
+  width: 58px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-base);
+  color: var(--ink);
+  font-size: 0.82rem;
+  text-align: center;
+  outline: none;
+}
+
+.sim-count-input:focus {
+  border-color: var(--amber);
+}
+
+.sim-adv-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim-adv-toggle:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.sim-adv-toggle svg.rotated {
+  transform: rotate(180deg);
+}
+
+/* Collapsible Advanced Panel */
+.sim-advanced-panel {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+
+.sim-adv-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sim-adv-item label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+}
+
+.sim-adv-seg {
+  display: inline-flex;
+  background: var(--bg-base);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 2px;
+}
+
+.sim-adv-seg button {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sim-adv-seg button.active {
+  background: var(--amber);
+  color: #0b0d0a;
+}
+
+.sim-adv-input {
+  width: 64px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-base);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.sim-adv-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--safety);
+}
+
+/* 2-Col Split: Left 7fr Helmet Controls + Right 5fr Live Log */
+.sim-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.sim-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  height: 490px;
+  overflow: hidden;
+}
+
+.sim-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+}
+
+.sim-panel-head h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sim-panel-meta {
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+}
+
+/* Compact 1-Line Helmet Rows */
+.sim-helmet-rows {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sim-h-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.sim-h-row.state-warn   { border-color: rgba(245, 197, 24, 0.35); }
+.sim-h-row.state-danger { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.05); }
+
+.sim-h-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sim-h-id {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.sim-h-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sim-h-pill {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.sim-h-pill.safe   { background: var(--safety-dim); color: var(--safety); }
+.sim-h-pill.warn   { background: var(--amber-dim); color: var(--amber); }
+.sim-h-pill.danger { background: rgba(239, 68, 68, 0.18); color: var(--danger); }
+
+.sim-h-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sh-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-panel);
+  color: var(--ink-dim);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sh-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.sh-btn.active-safe   { background: var(--safety-dim); border-color: var(--safety); color: var(--safety); }
+.sh-btn.active-warn   { background: var(--amber-dim); border-color: var(--amber); color: var(--amber); }
+.sh-btn.active-danger { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: var(--danger); }
+.sh-btn.active-sos    { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+
+/* Live MQTT Log */
+.sim-log-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sim-log-stream {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: var(--bg-void);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sim-log-empty {
+  margin: auto;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink-dim);
+  padding: 20px;
+}
+
+.sim-log-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  background: rgba(232, 230, 220, 0.02);
+}
+
+.sim-log-line.warn   { color: var(--amber); background: rgba(245, 197, 24, 0.06); }
+.sim-log-line.danger { color: #fca5a5; background: rgba(239, 68, 68, 0.1); }
+
+.sl-time { color: var(--ink-faint); }
+.sl-node { color: var(--amber); font-weight: 700; }
+.sl-vals { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.sl-flag {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.66rem;
+  font-weight: 700;
+}
+
+.sl-flag.danger { background: var(--danger); color: #fff; }
+.sl-flag.warn   { background: var(--amber); color: #0b0d0a; }
+
+/* ===================================================================
+   TAB 2: PERANGKAT FISIK (#01 & #02)
+   =================================================================== */
+
+.sim-hw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sim-hw-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sim-hw-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sim-hw-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.sim-hw-head p {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.sim-hw-sensors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-hw-sensor-tile {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shs-label {
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  font-weight: 600;
+}
+
+.shs-val {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.shs-val small {
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.shs-volt {
+  font-size: 0.72rem;
+  color: var(--ink-faint);
+}
+
+.sim-hw-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+}
+
+/* LED Indicator Preview */
+.sim-led-preview {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  opacity: 0.22;
+}
+
+.led-dot.green  { background: var(--safety); }
+.led-dot.yellow { background: var(--amber); }
+.led-dot.red    { background: var(--danger); }
+
+.led-dot.on {
+  opacity: 1;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.sim-usb-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-port-select {
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.84rem;
+}
+
+.sim-usb-status {
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.sim-usb-status.connected {
+  border-color: var(--safety-line);
+  background: var(--safety-dim);
+  color: var(--safety);
+}
+
+.sim-replica-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sim-rep-btn {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.sim-rep-btn strong { font-size: 0.88rem; }
+.sim-rep-btn span   { font-size: 0.74rem; color: var(--ink-dim); }
+
+.sim-rep-btn.tone-safe.active   { border-color: var(--safety); background: var(--safety-dim); color: var(--safety); }
+.sim-rep-btn.tone-warn.active   { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
+.sim-rep-btn.tone-danger.active { border-color: var(--danger); background: rgba(239, 68, 68, 0.15); color: var(--danger); }
+.sim-rep-btn.tone-sos.active    { border-color: var(--danger); background: var(--danger); color: #ffffff; }
+.sim-rep-btn.tone-sos.active span { color: rgba(255, 255, 255, 0.85); }
+
+@media (max-width: 1024px) {
+  .sim-split-grid,
+  .sim-hw-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sim-panel {
+    height: auto;
+    max-height: 440px;
+  }
+
+  .sim-qb-divider {
+    display: none;
+  }
+
+  .sim-adv-toggle {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .sim-hw-sensors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

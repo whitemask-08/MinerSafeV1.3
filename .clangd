@@ -1,0 +1,5 @@
+# Tell clangd to treat Arduino .ino files as C++ source files
+If:
+  PathMatch: .*\.ino
+CompileFlags:
+  Add: [-xc++]

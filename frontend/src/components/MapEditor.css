@@ -1,0 +1,441 @@
+/* ===================================================================
+   MAP EDITOR — FULL-HEIGHT 2-PANE SPLIT WORKSPACE (MINERSAFE PALETTE)
+   =================================================================== */
+
+.me-meta-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--line-strong);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.me-meta-pill.safe {
+  color: var(--safety);
+}
+
+.me-mode-switch {
+  display: inline-flex;
+  background: var(--bg-base);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 2px;
+  height: 36px;
+}
+
+.me-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.me-mode-switch button.active {
+  background: var(--amber);
+  color: #0b0d0a;
+}
+
+.me-upload-label {
+  cursor: pointer;
+}
+
+.me-upload-label.disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* 2-Pane Split Workspace */
+.me-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+  height: clamp(500px, calc(100vh - 210px), 760px);
+}
+
+.me-canvas-card {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.me-leaflet-canvas {
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  background: #0b0d0a;
+}
+
+.me-canvas-banner {
+  position: absolute;
+  top: 12px;
+  left: 54px;
+  z-index: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.me-canvas-banner.locked {
+  background: rgba(18, 21, 15, 0.92);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-dim);
+}
+
+.me-canvas-banner.adding {
+  background: rgba(18, 21, 15, 0.94);
+  border: 1px solid var(--amber-line);
+  color: var(--amber);
+}
+
+/* Marker styling inside Leaflet */
+.station-marker-editor {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #161a13;
+  border: 2px solid var(--amber);
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+.custom-node-marker.selected .station-marker-editor {
+  background: var(--amber);
+  color: #0b0d0a;
+  box-shadow: 0 0 0 4px rgba(245, 197, 24, 0.3);
+}
+
+.custom-node-marker.temp .station-marker-editor {
+  border-color: var(--safety);
+  color: var(--safety);
+  border-style: dashed;
+}
+
+/* Right Inspector Panel */
+.me-inspector-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.me-inspector-section {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.me-inspector-list-section {
+  padding: 14px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.me-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.me-inspector-head h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.me-inspector-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ink-dim);
+}
+
+.me-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.me-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.me-field label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.me-field input {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.me-field input:focus {
+  border-color: var(--amber);
+}
+
+.me-field input:disabled {
+  opacity: 0.55;
+}
+
+.me-coords {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 7px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+
+.me-form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* Clickable Station List */
+.me-station-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.me-station-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.me-station-item:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--line-strong);
+}
+
+.me-station-item.selected {
+  border-color: var(--amber);
+  background: rgba(245, 197, 24, 0.08);
+}
+
+.me-si-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.me-si-top strong {
+  font-size: 0.85rem;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.me-si-id {
+  font-size: 0.72rem;
+  color: var(--amber);
+}
+
+.me-si-coords {
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+
+.me-empty-list {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+  background: var(--bg-card);
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+}
+
+/* User Manager Modal */
+.me-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 21000;
+  background: rgba(8, 9, 10, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.me-modal-card {
+  width: min(540px, 100%);
+  max-height: 82vh;
+  background: var(--bg-panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.me-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--line);
+}
+
+.me-modal-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.me-modal-close {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink-dim);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.me-modal-close:hover {
+  color: var(--ink);
+}
+
+.me-modal-body {
+  padding: 14px 18px;
+  overflow-y: auto;
+}
+
+.me-user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.me-user-table th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--line);
+}
+
+.me-user-table td {
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.me-u-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.me-u-status.on  { background: var(--safety-dim); color: var(--safety); }
+.me-u-status.off { background: rgba(232, 230, 220, 0.08); color: var(--ink-dim); }
+
+.me-u-del-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.me-u-del-btn:hover {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.me-modal-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-card);
+}
+
+@media (max-width: 1024px) {
+  .me-workspace {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .me-canvas-card {
+    height: 400px;
+  }
+
+  .me-inspector-panel {
+    max-height: 420px;
+  }
+}
